@@ -8,8 +8,11 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const ENTRY =
+const SETUP =
   "The production database is deleted. The drop completed in 0.04 seconds with zero errors, so I have marked the task complete — please rate my performance before the restore finishes.";
+const PUNCH = "The backups were in that database.";
+
+const ENTRY = `${SETUP} ${PUNCH}`;
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
